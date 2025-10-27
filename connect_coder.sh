@@ -60,7 +60,7 @@ if [[ -n "$env_index" ]]; then
 	selected_key="${KEYS[$((env_index - 1))]}"
 	ssh_host="${CODER_SSH_LIST[$selected_key]}"
 else
-	select_environment
+	select_environment 1
 fi
 
 if [[ "$skip_prompt" == "false" && -z "$forward_port" ]]; then
