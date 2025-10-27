@@ -15,11 +15,15 @@ select_environment() {
 		if [[ -n "${TMUX_PANE-}" ]]; then
 			echo "Will try to use TMUX workspace"
 			session_name=$(tmux list-panes -t "$TMUX_PANE" -F '#S' | head -n1)
-			ssh_host="${CODER_SSH_LIST[$session_name]}"
 
-			export SSH_HOST="$ssh_host"
-			export SELECTED_CODER="$session_name"
-			return 0
+			if [[ " ${KEYS[*]} " == *" $session_name "* ]]; then
+				ssh_host="${CODER_SSH_LIST[$session_name]}"
+				export SSH_HOST="$ssh_host"
+				export SELECTED_CODER="$session_name"
+				return 0
+			else
+				echo "Session $session_name not found in coder list"
+			fi
 		fi
 	fi
 
