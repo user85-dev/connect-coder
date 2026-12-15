@@ -2,7 +2,7 @@
 
 CODER_USER=$(coder whoami | grep -Po '\w+\d+' | tail -n1)
 
-readarray -t KEYS <<<"$(coder list | grep -Po "${CODER_USER}/\K[\w\-]+")"
+readarray -t KEYS <<<"$(coder list --search owner:me | grep -Po "${CODER_USER}/\K[\w\-]+(?=\s.*\sStarted\s)")"
 
 declare -A CODER_SSH_LIST
 
